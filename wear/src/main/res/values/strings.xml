@@ -98,9 +98,9 @@
     <string name="settings_group_badge">Group</string>
     <string name="settings_no_targets">No presets synced from phone yet.</string>
     <string name="settings_target_update_failed">Failed to update target on phone.</string>
-    <string name="privacy_policy_url">https://iank.im/peek/privacy</string>
+    <string name="privacy_policy_url">https://app.iank.im/peek/privacy</string>
     <string name="privacy_opened_on_phone">Opened on your phone</string>
-    <string name="privacy_open_failed">Could not open on phone.\nVisit: iank.im/peek/privacy</string>
+    <string name="privacy_open_failed">Could not open on phone.\nVisit: app.iank.im/peek/privacy</string>
 
     <!-- Accessibility -->
     <string name="cd_switch_to_voice">Switch to voice input</string>

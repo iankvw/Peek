@@ -277,8 +277,8 @@
     <string name="notif_report_email_body">Tap to open your email app with the report requested from your watch.</string>
 
     <!-- Play Store Compliance: Report, Disclaimer, Privacy & Trademarks -->
-    <string name="developer_report_email">support@iank.im</string>
-    <string name="privacy_policy_url">https://iank.im/peek/privacy</string>
+    <string name="developer_report_email">support@app.iank.im</string>
+    <string name="privacy_policy_url">https://app.iank.im/peek/privacy</string>
     <string name="menu_report_response">Report response</string>
     <string name="report_dialog_title">Report AI response</string>
     <string name="report_dialog_subtitle">Select a reason to report this response and hide it on your device.</string>

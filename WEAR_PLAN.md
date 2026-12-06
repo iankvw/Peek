@@ -908,7 +908,7 @@ fun createVoiceRecognizerIntent(promptLabel: String): Intent {
 | **1** | **사진 보기 화질** | 워치 로컬 (`WearSettingsDataStore`) | 폰 -> 워치 이미지 확대 전송 시 사용할 리사이징 해상도 선택:<br>• `최고 화질 (원본)` (`ORIGINAL`, maxSide 16383px)<br>• `높음 (4000px)` (`HIGH_4000`)<br>• `균형 (2000px)` (`BALANCED_2000`, **기본값**)<br>• `표준/빠름 (1000px)` (`STANDARD_1000`) |
 | **2** | **기본 API 프리셋/그룹** | 폰과 **양방향 동기화** (`DataClient` + `MessageClient`) | 폰에 등록된 `SelectableTarget`(프리셋 및 모델 그룹) 목록을 표시. 그룹에는 `[그룹]` 배지 표기.<br>선택 시 `/peek/rpc/settings/select_target` 전송 -> 폰의 `settingsRepository.selectPreset(targetId)` 갱신 -> 폰 `/peek/state/config` DataItem 업데이트로 양방향 동기화. |
 | **3** | **기본 입력 방식** | 워치 로컬 (`WearSettingsDataStore`) | 대화 화면 메인 입력 버튼의 기본 동작 선택:<br>• `텍스트 키보드` (`TEXT_KEYBOARD`, **기본값**)<br>• `음성 입력` (`VOICE_FIRST`) |
-| **4** | **개인정보처리방침** | 폰 브라우저 위임 (`RemoteActivityHelper`) | 탭 시 `RemoteActivityHelper(context).startRemoteActivity(...)`로 페어링된 폰 브라우저에서 `https://iank.im/peek/privacy` 열기 실행 + 워치 화면 확인 피드백 표시. |
+| **4** | **개인정보처리방침** | 폰 브라우저 위임 (`RemoteActivityHelper`) | 탭 시 `RemoteActivityHelper(context).startRemoteActivity(...)`로 페어링된 폰 브라우저에서 `https://app.iank.im/peek/privacy` (한국어: `https://app.iank.im/peek/privacy/ko`) 열기 실행 + 워치 화면 확인 피드백 표시. |
 
 - 설정 목록 최하단에는 폰 설정 화면과 동일하게 독립 클라이언트 상표권 고지(`settings_trademark_notice`)를 작은 캡션으로 표기한다.
 
@@ -935,7 +935,7 @@ Google Play의 생성형 AI(Generative AI) 앱 정책 및 Wear OS 컴패니언 �
    - 워치가 `/peek/rpc/chat/report(messageId, reason)`를 전송하면 폰의 `WearBridgeListenerService`가 이를 수신한다.
    - **즉시 DB 마스킹**: `conversationRepository.markMessageReported(messageId, isReported = true)`를 호출해 폰 Room DB를 갱신하고, 워치로 `/peek/event/chat_updated`를 푸시하여 폰과 워치 모두에서 해당 AI 응답이 즉시 `"신고된 응답입니다. 탭하여 보기"` 상태로 전환된다.
    - **폰 메일 신고 실행**:
-     - 폰의 `MainViewModel.reportAssistantMessage`와 동일한 양식(`developer_report_email = support@iank.im`, 제목 `[Peek Report] AI 응답 신고`, 본문 `사유 / 모델 정보 / 메시지 ID / 응답 원문`)으로 `ACTION_SENDTO` (`mailto:`) 인텐트를 생성한다.
+     - 폰의 `MainViewModel.reportAssistantMessage`와 동일한 양식(`developer_report_email = support@app.iank.im`, 제목 `[Peek Report] AI 응답 신고`, 본문 `사유 / 모델 정보 / 메시지 ID / 응답 원문`)으로 `ACTION_SENDTO` (`mailto:`) 인텐트를 생성한다.
      - **백그라운드 제약 대응 (Android 10+ BAL 제한)**: 폰 앱이 백그라운드일 때는 서비스에서 `startActivity()`를 직접 호출할 수 없으므로, (a) `RemoteActivityHelper`로 폰 측 `ACTION_SENDTO` 오픈을 시도하고 동시에 (b) 폰에 신고 메일 발송용 알림(`PendingIntent.getActivity(...)` with `ACTION_SENDTO` / `ACTION_CHOOSER`)을 발행하여 사용자가 폰을 열었을 때 탭 한 번으로 이메일 앱에서 신고를 마무리할 수 있도록 보장한다. (포그라운드일 때는 즉시 메일 앱 호출)
 
 ### 7.3 개인정보처리방침 (`RemoteActivityHelper`)
@@ -945,7 +945,7 @@ Google Play의 생성형 AI(Generative AI) 앱 정책 및 Wear OS 컴패니언 �
 // wear/ui/settings/WearSettingsScreen.kt 또는 ViewModel 동작 명세
 val remoteIntent = Intent(Intent.ACTION_VIEW)
     .addCategory(Intent.CATEGORY_BROWSABLE)
-    .setData(Uri.parse("https://iank.im/peek/privacy"))
+    .setData(Uri.parse("https://app.iank.im/peek/privacy"))
 
 val helper = RemoteActivityHelper(context, Executors.newSingleThreadExecutor())
 // ListenableFuture -> kotlinx-coroutines-guava 또는 CallbackToFutureAdapter로 대기

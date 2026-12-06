@@ -98,9 +98,9 @@
     <string name="settings_group_badge">그룹</string>
     <string name="settings_no_targets">휴대폰에서 동기화된 프리셋이 없습니다.</string>
     <string name="settings_target_update_failed">휴대폰 기본 타겟 변경에 실패했습니다.</string>
-    <string name="privacy_policy_url">https://iank.im/peek/privacy</string>
+    <string name="privacy_policy_url">https://app.iank.im/peek/privacy/ko</string>
     <string name="privacy_opened_on_phone">폰에서 열었습니다</string>
-    <string name="privacy_open_failed">폰에서 열지 못했습니다.\n주소: iank.im/peek/privacy</string>
+    <string name="privacy_open_failed">폰에서 열지 못했습니다.\n주소: app.iank.im/peek/privacy/ko</string>
 
     <!-- Accessibility -->
     <string name="cd_switch_to_voice">음성 입력으로 전환</string>

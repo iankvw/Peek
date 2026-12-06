@@ -277,8 +277,8 @@
     <string name="notif_report_email_body">탭하여 워치에서 요청한 응답 신고 메일을 작성하세요.</string>
 
     <!-- Play Store Compliance: Report, Disclaimer, Privacy & Trademarks -->
-    <string name="developer_report_email">support@iank.im</string>
-    <string name="privacy_policy_url">https://iank.im/peek/privacy</string>
+    <string name="developer_report_email">support@app.iank.im</string>
+    <string name="privacy_policy_url">https://app.iank.im/peek/privacy/ko</string>
     <string name="menu_report_response">응답 신고</string>
     <string name="report_dialog_title">AI 응답 신고</string>
     <string name="report_dialog_subtitle">이 응답을 신고하고 화면에서 숨길 사유를 선택해 주세요.</string>
